@@ -67,7 +67,20 @@
             <h1>{{ $purchaseOrder->order_number }}</h1>
             <p>Rincian pemesanan bahan baku ke supplier.</p>
         </div>
-        <a class="button button-secondary" href="{{ route('purchase-orders.index') }}">← <span>Kembali</span></a>
+        <div style="display:flex; gap:.5rem; align-items:center;">
+            @if ($purchaseOrder->status === \App\Models\PurchaseOrder::STATUS_DIPESAN)
+                <a class="button button-secondary" href="{{ route('purchase-orders.edit', $purchaseOrder) }}">Ubah pesanan</a>
+                <form method="POST" action="{{ route('purchase-orders.cancel', $purchaseOrder) }}" onsubmit="return confirm('Batalkan pesanan ini?')">
+                    @csrf
+                    <button type="submit" class="button button-secondary">Batalkan</button>
+                </form>
+                <form method="POST" action="{{ route('purchase-orders.receive', $purchaseOrder) }}" onsubmit="return confirm('Konfirmasi barang pesanan ini sudah diterima? Stok akan bertambah.')">
+                    @csrf
+                    <button type="submit" class="button button-primary">Konfirmasi diterima</button>
+                </form>
+            @endif
+            <a class="button button-secondary" href="{{ route('purchase-orders.index') }}">← <span>Kembali</span></a>
+        </div>
     </div>
 
     <section class="panel po-detail-card">
