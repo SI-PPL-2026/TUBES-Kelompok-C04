@@ -51,7 +51,7 @@
                     <option value="">-- Pilih bahan baku --</option>
                     @foreach ($ingredients as $ingredient)
                         <option value="{{ $ingredient->id }}" @selected((string) old('ingredient_id') === (string) $ingredient->id)>
-                            {{ $ingredient->code }} - {{$ingredient->name }} (Stok: {{ number_format((float) $ingredient->current_stock, 2, ',', '.') }} {{$ingredient->unit }})
+                            {{ $ingredient->code }} - {{ $ingredient->name }} (Stok: {{ number_format((float) $ingredient->current_stock, 2, ',', '.') }} {{ $ingredient->unit }})
                         </option>
                     @endforeach
                 </select>
