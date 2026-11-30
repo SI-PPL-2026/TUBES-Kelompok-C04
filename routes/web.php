@@ -35,6 +35,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/purchase-orders/create', [PurchaseOrderController::class, 'create'])->name('purchase-orders.create');
     Route::post('/purchase-orders', [PurchaseOrderController::class, 'store'])->name('purchase-orders.store');
     Route::get('/purchase-orders/{purchaseOrder}', [PurchaseOrderController::class, 'show'])->name('purchase-orders.show');
+    Route::get('/purchase-orders/{purchaseOrder}/edit', [PurchaseOrderController::class, 'edit'])->name('purchase-orders.edit');
+    Route::put('/purchase-orders/{purchaseOrder}', [PurchaseOrderController::class, 'update'])->name('purchase-orders.update');
+    Route::post('/purchase-orders/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel'])->name('purchase-orders.cancel');
+    Route::post('/purchase-orders/{purchaseOrder}/receive', [PurchaseOrderController::class, 'receive'])->name('purchase-orders.receive');
 
     // PBI 7: Create Bahan Masuk (Penerimaan Barang dari Supplier)
     Route::get('/stock-ins', [StockInController::class, 'index'])->name('stock-ins.index');
@@ -45,4 +49,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/stock-outs', [StockOutController::class, 'index'])->name('stock-outs.index');
     Route::get('/stock-outs/create', [StockOutController::class, 'create'])->name('stock-outs.create');
     Route::post('/stock-outs', [StockOutController::class, 'store'])->name('stock-outs.store');
+    Route::get('/stock-outs/{stockOut}/edit', [StockOutController::class, 'edit'])->name('stock-outs.edit');
+    Route::put('/stock-outs/{stockOut}', [StockOutController::class, 'update'])->name('stock-outs.update');
 });
