@@ -13,37 +13,46 @@
 <body>
     <div class="app-shell">
         <aside class="sidebar" id="sidebar">
-            <a class="brand" href="{{ route('dashboard') }}">
+            <a class="brand" href="{{ auth()->check() ? route(auth()->user()->dashboardRouteName()) : route('dashboard') }}">
                 <span class="brand-mark">T</span>
                 <span><strong>takar</strong><small>Inventory system</small></span>
             </a>
 
             <div class="nav-caption">MENU UTAMA</div>
             <nav class="main-nav" aria-label="Navigasi utama">
-                <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                    <span class="nav-icon">⌂</span><span>Dashboard</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('ingredients.*') ? 'active' : '' }}" href="{{ route('ingredients.index') }}">
-                    <span class="nav-icon">▤</span><span>Bahan baku</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}" href="{{ route('suppliers.index') }}">
-                    <span class="nav-icon">♧</span><span>Supplier</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('purchase-orders.*') ? 'active' : '' }}" href="{{ route('purchase-orders.index') }}">
-                    <span class="nav-icon">◫</span><span>Pesanan</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('stock-ins.*') ? 'active' : '' }}" href="{{ route('stock-ins.index') }}">
-                    <span class="nav-icon">↓</span><span>Bahan masuk</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('stock-outs.*') ? 'active' : '' }}" href="{{ route('stock-outs.index') }}">
-                    <span class="nav-icon">↑</span><span>Bahan keluar</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('stocks.index') ? 'active' : '' }}" href="{{ route('stocks.index') }}">
-                    <span class="nav-icon">◪</span><span>Stok gudang</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('stocks.minimum') ? 'active' : '' }}" href="{{ route('stocks.minimum') }}">
-                    <span class="nav-icon">!</span><span>Stok minimum</span>
-                </a>
+                @if (auth()->user()?->isOutlet())
+                    <a class="nav-link {{ request()->routeIs('outlet.dashboard') ? 'active' : '' }}" href="{{ route('outlet.dashboard') }}">
+                        <span class="nav-icon">⌂</span><span>Dashboard outlet</span>
+                    </a>
+                @else
+                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
+                        <span class="nav-icon">⌂</span><span>Dashboard</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('ingredients.*') ? 'active' : '' }}" href="{{ route('ingredients.index') }}">
+                        <span class="nav-icon">▤</span><span>Bahan baku</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }}" href="{{ route('suppliers.index') }}">
+                        <span class="nav-icon">♧</span><span>Supplier</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('purchase-orders.*') ? 'active' : '' }}" href="{{ route('purchase-orders.index') }}">
+                        <span class="nav-icon">◫</span><span>Pesanan</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('stock-ins.*') ? 'active' : '' }}" href="{{ route('stock-ins.index') }}">
+                        <span class="nav-icon">↓</span><span>Bahan masuk</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('stock-outs.*') ? 'active' : '' }}" href="{{ route('stock-outs.index') }}">
+                        <span class="nav-icon">↑</span><span>Bahan keluar</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('stocks.index') ? 'active' : '' }}" href="{{ route('stocks.index') }}">
+                        <span class="nav-icon">◪</span><span>Stok gudang</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('stocks.minimum') ? 'active' : '' }}" href="{{ route('stocks.minimum') }}">
+                        <span class="nav-icon">!</span><span>Stok minimum</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
+                        <span class="nav-icon">◎</span><span>Kelola akun</span>
+                    </a>
+                @endif
             </nav>
 
             <div class="nav-caption nav-caption-spaced">SISTEM</div>
@@ -56,7 +65,8 @@
                 <div class="avatar">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</div>
                 <div class="user-details">
                     <strong>{{ auth()->user()->name ?? 'Pengguna' }}</strong>
-                    <small>{{ auth()->user()->email ?? '' }}</small>
+                    <small>{{ auth()->user()?->isOutlet() ? (auth()->user()->outlet_name ?: 'Outlet') : 'Purchasing' }}</small>
+                    <span class="user-role-badge">{{ auth()->user()?->roleLabel() ?? 'Purchasing' }}</span>
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

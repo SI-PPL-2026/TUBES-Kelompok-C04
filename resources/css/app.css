@@ -49,6 +49,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .user-details strong, .user-details small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .user-details strong { font-size: 11px; font-weight: 700; }
 .user-details small { margin-top: 3px; color: #99979e; font-size: 9px; }
+.user-role-badge { display: inline-block; margin-top: 5px; padding: 2px 7px; border-radius: 999px; background: #f1edfc; color: #6949cc; font-size: 8px; font-weight: 700; letter-spacing: .3px; }
 .sidebar-user form { margin: 0; }
 .icon-button { display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 7px; background: transparent; color: #84828b; cursor: pointer; font-size: 19px; }
 .icon-button:hover { background: #f5f2fb; color: var(--purple); }
@@ -189,9 +190,9 @@ h1, h2, p { margin-top: 0; }
 .field-span-2 { grid-column: span 2; }
 .field-group { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
 .field-group label, .login-form > label:not(.remember-label) { color: #514e56; font-size: 10px; font-weight: 600; }
-.field-group input, .field-group textarea, .login-form > input { width: 100%; min-height: 38px; padding: 9px 11px; border: 1px solid #e8e6ea; border-radius: 6px; outline: none; background: #fff; color: #35333a; font-size: 10px; transition: border-color .15s, box-shadow .15s; }
+.field-group input, .field-group select, .field-group textarea, .login-form > input { width: 100%; min-height: 38px; padding: 9px 11px; border: 1px solid #e8e6ea; border-radius: 6px; outline: none; background: #fff; color: #35333a; font: inherit; font-size: 10px; transition: border-color .15s, box-shadow .15s; }
 .field-group textarea { min-height: 82px; resize: vertical; }
-.field-group input:focus, .field-group textarea:focus, .login-form > input:focus { border-color: #ad9bdf; box-shadow: 0 0 0 3px #6844d510; }
+.field-group input:focus, .field-group select:focus, .field-group textarea:focus, .login-form > input:focus { border-color: #ad9bdf; box-shadow: 0 0 0 3px #6844d510; }
 .field-group input::placeholder, .field-group textarea::placeholder, .login-form > input::placeholder { color: #b0adb5; }
 .field-hint { color: #99969e; font-size: 8px; line-height: 1.5; }
 .input-with-suffix { position: relative; }
@@ -201,6 +202,9 @@ h1, h2, p { margin-top: 0; }
 .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; padding-top: 17px; border-top: 1px solid #f0eef1; }
 .alert-success { margin-bottom: 17px; padding: 11px 14px; border: 1px solid #d5efdf; border-radius: 7px; background: #f0faf3; color: #27774c; font-size: 10px; }
 .alert-error { margin-bottom: 17px; padding: 11px 14px; border: 1px solid #f4cfd5; border-radius: 7px; background: #fdf2f4; color: #bd4051; font-size: 10px; }
+.role-pill { display: inline-block; padding: 4px 9px; border-radius: 20px; font-size: 8px; font-weight: 700; white-space: nowrap; }
+.role-pill-purchasing { background: #f1edfc; color: #6949cc; }
+.role-pill-outlet { background: #eaf7ef; color: #27774c; }
 
 .heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .stock-stats-grid { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }

@@ -15,11 +15,38 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $accounts = [
+            [
+                'name' => 'Staff Purchasing',
+                'email' => 'purchasing@takar.test',
+                'role' => User::ROLE_PURCHASING,
+                'outlet_name' => null,
+            ],
+            [
+                'name' => 'Staf Outlet Sekala',
+                'email' => 'outletsekala@takar.test',
+                'role' => User::ROLE_OUTLET,
+                'outlet_name' => 'Outlet Sekala',
+            ],
+            [
+                'name' => 'Staf Outlet Atap Langit',
+                'email' => 'outletataplangit@takar.test',
+                'role' => User::ROLE_OUTLET,
+                'outlet_name' => 'Outlet Atap Langit',
+            ],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($accounts as $account) {
+            User::updateOrCreate(
+                ['email' => $account['email']],
+                [
+                    'name' => $account['name'],
+                    'role' => $account['role'],
+                    'outlet_name' => $account['outlet_name'],
+                    'email_verified_at' => now(),
+                    'password' => 'password',
+                ],
+            );
+        }
     }
 }

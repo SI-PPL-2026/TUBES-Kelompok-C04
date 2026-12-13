@@ -13,6 +13,20 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_PURCHASING = 'purchasing';
+    public const ROLE_OUTLET = 'outlet';
+
+    /**
+     * @return list<string>
+     */
+    public static function roles(): array
+    {
+        return [
+            self::ROLE_PURCHASING,
+            self::ROLE_OUTLET,
+        ];
+    }
+
     /**
      * The attributes that are mass assignable.
      *
@@ -21,6 +35,8 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role',
+        'outlet_name',
         'password',
     ];
 
@@ -45,5 +61,25 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function isPurchasing(): bool
+    {
+        return ($this->role ?? self::ROLE_PURCHASING) === self::ROLE_PURCHASING;
+    }
+
+    public function isOutlet(): bool
+    {
+        return $this->role === self::ROLE_OUTLET;
+    }
+
+    public function roleLabel(): string
+    {
+        return $this->isOutlet() ? 'Outlet' : 'Purchasing';
+    }
+
+    public function dashboardRouteName(): string
+    {
+        return $this->isOutlet() ? 'outlet.dashboard' : 'dashboard';
     }
 }
