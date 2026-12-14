@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\OutletDashboardController;
+use App\Http\Controllers\OutletStockRequestController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\StockInController;
 use App\Http\Controllers\StockMonitoringController;
@@ -75,5 +76,11 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:outlet')->prefix('outlet')->name('outlet.')->group(function () {
         Route::get('/dashboard', OutletDashboardController::class)->name('dashboard');
+
+        // S2PBI#3: Create & Read Request Stok Bahan Baku oleh Outlet
+        Route::get('/requests', [OutletStockRequestController::class, 'index'])->name('requests.index');
+        Route::get('/requests/create', [OutletStockRequestController::class, 'create'])->name('requests.create');
+        Route::post('/requests', [OutletStockRequestController::class, 'store'])->name('requests.store');
+        Route::get('/requests/{stockRequest}', [OutletStockRequestController::class, 'show'])->name('requests.show');
     });
 });
