@@ -43,6 +43,9 @@
                     <a class="nav-link {{ request()->routeIs('stock-outs.*') ? 'active' : '' }}" href="{{ route('stock-outs.index') }}">
                         <span class="nav-icon">↑</span><span>Bahan keluar</span>
                     </a>
+                    <a class="nav-link {{ request()->routeIs('stock-requests.*') ? 'active' : '' }}" href="{{ route('stock-requests.index') }}">
+                        <span class="nav-icon">⇄</span><span>Request outlet</span>
+                    </a>
                     <a class="nav-link {{ request()->routeIs('stocks.index') ? 'active' : '' }}" href="{{ route('stocks.index') }}">
                         <span class="nav-icon">◪</span><span>Stok gudang</span>
                     </a>
@@ -96,5 +99,18 @@
             </div>
         </main>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggle = document.querySelector('.menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (!toggle || !sidebar) return;
+
+            toggle.addEventListener('click', function () {
+                const isOpen = sidebar.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
+    </script>
 </body>
 </html>

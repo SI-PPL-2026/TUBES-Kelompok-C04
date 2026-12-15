@@ -13,7 +13,7 @@
         <div class="heading-actions">
             @if ($createRequestUrl)
                 <a class="button button-primary" href="{{ $createRequestUrl }}">
-                    <span class="button-plus">＋</span> Ajukan request stok
+                    <span class="button-plus">＋</span> <span>Ajukan request stok</span>
                 </a>
             @else
                 <button
@@ -23,7 +23,7 @@
                     aria-controls="shortcut-request-notice"
                     aria-expanded="false"
                 >
-                    <span class="button-plus">＋</span> Ajukan request stok
+                    <span class="button-plus">＋</span> <span>Ajukan request stok</span>
                 </button>
             @endif
         </div>

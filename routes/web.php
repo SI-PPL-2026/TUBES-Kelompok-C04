@@ -9,6 +9,7 @@ use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\StockInController;
 use App\Http\Controllers\StockMonitoringController;
 use App\Http\Controllers\StockOutController;
+use App\Http\Controllers\StockRequestController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserManagementController;
 use Illuminate\Http\Request;
@@ -57,6 +58,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/stock-outs', [StockOutController::class, 'index'])->name('stock-outs.index');
         Route::get('/stock-outs/create', [StockOutController::class, 'create'])->name('stock-outs.create');
         Route::post('/stock-outs', [StockOutController::class, 'store'])->name('stock-outs.store');
+
+        // S2PBI#4: Persetujuan (ACC/Tolak) Request Outlet oleh Purchasing
+        Route::get('/stock-requests', [StockRequestController::class, 'index'])->name('stock-requests.index');
+        Route::get('/stock-requests/{stockRequest}', [StockRequestController::class, 'show'])->name('stock-requests.show');
+        Route::post('/stock-requests/{stockRequest}/approve', [StockRequestController::class, 'approve'])->name('stock-requests.approve');
+        Route::post('/stock-requests/{stockRequest}/reject', [StockRequestController::class, 'reject'])->name('stock-requests.reject');
 
         // PBI 9: Read Stok Bahan (Daftar Stok & Ketersediaan Gudang)
         Route::get('/stocks', [StockMonitoringController::class, 'index'])->name('stocks.index');
