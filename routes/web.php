@@ -39,6 +39,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/ingredients', [IngredientController::class, 'store'])->name('ingredients.store');
         Route::get('/ingredients/{ingredient}/edit', [IngredientController::class, 'edit'])->name('ingredients.edit');
         Route::put('/ingredients/{ingredient}', [IngredientController::class, 'update'])->name('ingredients.update');
+        Route::delete('/ingredients/{ingredient}', [IngredientController::class, 'destroy'])->name('ingredients.destroy');
 
         Route::get('/purchase-orders', [PurchaseOrderController::class, 'index'])->name('purchase-orders.index');
         Route::get('/purchase-orders/create', [PurchaseOrderController::class, 'create'])->name('purchase-orders.create');
@@ -53,6 +54,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/stock-ins', [StockInController::class, 'index'])->name('stock-ins.index');
         Route::get('/stock-ins/create', [StockInController::class, 'create'])->name('stock-ins.create');
         Route::post('/stock-ins', [StockInController::class, 'store'])->name('stock-ins.store');
+        Route::get('/stock-ins/{stockIn}/edit', [StockInController::class, 'edit'])->name('stock-ins.edit');
+        Route::put('/stock-ins/{stockIn}', [StockInController::class, 'update'])->name('stock-ins.update');
 
         // PBI 8: Create Bahan Keluar (Pengambilan Bahan oleh Outlet)
         Route::get('/stock-outs', [StockOutController::class, 'index'])->name('stock-outs.index');

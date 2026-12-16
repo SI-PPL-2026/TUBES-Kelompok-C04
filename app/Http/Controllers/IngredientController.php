@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Ingredient;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class IngredientController extends Controller
@@ -48,6 +49,25 @@ class IngredientController extends Controller
         $ingredient->update($this->validatedData($request, $ingredient));
 
         return redirect()->route('ingredients.index')->with('status', 'Data bahan baku berhasil diperbarui.');
+    }
+
+    public function destroy(Ingredient $ingredient): RedirectResponse
+    {
+        $hasPurchaseItems = DB::table('purchase_order_items')
+            ->where('ingredient_id', $ingredient->id)
+            ->exists();
+
+        if ($hasPurchaseItems) {
+            return redirect()
+                ->route('ingredients.index')
+                ->with('error', 'Bahan baku tidak dapat dihapus karena masih digunakan pada data pesanan pembelian.');
+        }
+
+        $ingredient->delete();
+
+        return redirect()
+            ->route('ingredients.index')
+            ->with('status', 'Data bahan baku berhasil dihapus.');
     }
 
     /**

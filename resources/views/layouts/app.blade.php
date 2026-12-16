@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('takar-theme');
+            const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = savedTheme || preferredTheme;
+        })();
+    </script>
 </head>
 <body>
     <div class="app-shell">
@@ -84,6 +91,9 @@
                 <div class="breadcrumb">Takar <span>/</span> @yield('breadcrumb', 'Dashboard')</div>
                 <div class="topbar-right">
                     <span class="topbar-date">{{ now()->translatedFormat('l, d F Y') }}</span>
+                    <button class="theme-toggle" type="button" aria-label="Aktifkan tema gelap" title="Ganti tema">
+                        <span class="theme-icon" aria-hidden="true">☾</span>
+                    </button>
                     <span class="topbar-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</span>
                 </div>
             </header>

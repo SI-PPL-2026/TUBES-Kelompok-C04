@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Ingredient;
+use App\Models\StockIn;
+use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -125,5 +127,83 @@ class InventoryManagementTest extends TestCase
 
         $this->assertDatabaseCount('ingredients', 1);
         $this->assertSame('Susu UHT', $ingredient->fresh()->name);
+    }
+
+    public function test_user_can_delete_ingredient(): void
+    {
+        $user = User::factory()->create();
+        $ingredient = Ingredient::create([
+            'code' => 'BB-HAPUS',
+            'name' => 'Bahan Lama',
+            'category' => 'Cadangan',
+            'unit' => 'kg',
+            'minimum_stock' => 1,
+            'current_stock' => 3,
+        ]);
+
+        $this->actingAs($user)
+            ->delete(route('ingredients.destroy', $ingredient))
+            ->assertRedirect(route('ingredients.index'))
+            ->assertSessionHas('status');
+
+        $this->assertDatabaseMissing('ingredients', ['id' => $ingredient->id]);
+    }
+
+    public function test_user_can_correct_manual_stock_in_and_supplier(): void
+    {
+        $user = User::factory()->create();
+        $ingredient = Ingredient::create([
+            'code' => 'BB-KOREKSI',
+            'name' => 'Gula',
+            'category' => 'Pemanis',
+            'unit' => 'kg',
+            'minimum_stock' => 5,
+            'current_stock' => 12,
+        ]);
+        $oldSupplier = Supplier::create([
+            'name' => 'Supplier Lama',
+            'contact_person' => 'A',
+            'phone' => '0811',
+            'email' => 'lama@example.test',
+            'address' => 'Bandung',
+        ]);
+        $newSupplier = Supplier::create([
+            'name' => 'Supplier Baru',
+            'contact_person' => 'B',
+            'phone' => '0822',
+            'email' => 'baru@example.test',
+            'address' => 'Jakarta',
+        ]);
+        $stockIn = StockIn::create([
+            'ingredient_id' => $ingredient->id,
+            'supplier_id' => $oldSupplier->id,
+            'user_id' => $user->id,
+            'quantity' => 5,
+            'received_date' => '2026-12-01',
+            'notes' => 'Pencatatan lama',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('stock-ins.edit', $stockIn))
+            ->assertOk()
+            ->assertSee('Koreksi Bahan Masuk');
+
+        $this->put(route('stock-ins.update', $stockIn), [
+            'ingredient_id' => $ingredient->id,
+            'supplier_id' => $newSupplier->id,
+            'quantity' => 7,
+            'received_date' => '2026-12-02',
+            'notes' => 'Pencatatan dikoreksi',
+        ])
+            ->assertRedirect(route('stock-ins.index'))
+            ->assertSessionHas('status');
+
+        $this->assertDatabaseHas('stock_ins', [
+            'id' => $stockIn->id,
+            'supplier_id' => $newSupplier->id,
+            'quantity' => '7.00',
+            'notes' => 'Pencatatan dikoreksi',
+        ]);
+        $this->assertSame('14.00', $ingredient->fresh()->current_stock);
     }
 }

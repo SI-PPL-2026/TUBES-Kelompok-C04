@@ -35,7 +35,16 @@
                             <td><span class="category-pill">{{ $ingredient->category }}</span></td>
                             <td>{{ $ingredient->unit }}</td>
                             <td><strong class="minimum-value">{{ number_format((float) $ingredient->minimum_stock, 2, ',', '.') }}</strong> <span class="unit-muted">{{ $ingredient->unit }}</span></td>
-                            <td class="action-column"><a class="edit-link" href="{{ route('ingredients.edit', $ingredient) }}">Ubah <span>↗</span></a></td>
+                            <td class="action-column">
+                                <div class="action-links">
+                                    <a class="edit-link" href="{{ route('ingredients.edit', $ingredient) }}">Ubah <span>↗</span></a>
+                                    <form class="inline-delete-form" method="POST" action="{{ route('ingredients.destroy', $ingredient) }}" onsubmit="return confirm('Hapus bahan baku {{ addslashes($ingredient->name) }}? Riwayat terkait juga akan dihapus.')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="delete-link" type="submit">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr><td colspan="6"><div class="table-empty"><span class="empty-icon">▤</span><strong>{{ $search !== '' ? 'Bahan baku tidak ditemukan' : 'Belum ada data bahan baku' }}</strong><p>{{ $search !== '' ? 'Coba kata kunci yang berbeda.' : 'Tambahkan bahan baku pertama untuk mulai mengelola inventori.' }}</p>@if ($search === '')<a class="button button-secondary button-small" href="{{ route('ingredients.create') }}">Tambah bahan baku</a>@endif</div></td></tr>
