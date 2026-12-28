@@ -83,6 +83,11 @@ class OutletOrderFlowTest extends TestCase
         $this->actingAs($outlet)
             ->get(route('outlet.dashboard'))
             ->assertOk()
+            ->assertDontSee('Formulir Pesanan Bahan Baku ke Purchasing');
+
+        $this->actingAs($outlet)
+            ->get(route('outlet.orders.create'))
+            ->assertOk()
             ->assertSee('Formulir Pesanan Bahan Baku ke Purchasing')
             ->assertSee('Biji Kopi Arabika');
 

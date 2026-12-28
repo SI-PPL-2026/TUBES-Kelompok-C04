@@ -10,7 +10,7 @@
             <h1>{{ $user->outlet_name ?: 'Dashboard Outlet' }}</h1>
             <p>Selamat datang, {{ $user->name }}. Ajukan dan pantau pesanan bahan baku outlet Anda ke tim Purchasing.</p>
         </div>
-        <a class="button button-primary" href="#form-pesan-bahan"><span class="button-plus">＋</span> Pesan bahan baku</a>
+        <a class="button button-primary" href="{{ route('outlet.orders.create') }}"><span class="button-plus">＋</span> Buat pesanan bahan</a>
     </div>
 
     <section class="stats-grid stock-stats-grid" aria-label="Ringkasan pesanan outlet">
@@ -34,14 +34,6 @@
         </article>
     </section>
 
-    <section class="panel form-panel form-panel-full dashboard-section" id="form-pesan-bahan">
-        @include('outlet.orders._form', [
-            'user' => $user,
-            'ingredients' => $ingredients,
-            'showCancel' => false,
-        ])
-    </section>
-
     <section class="panel table-panel dashboard-section">
         <div class="panel-heading panel-heading-padded">
             <div>
@@ -54,7 +46,8 @@
             <div class="empty-state">
                 <div class="empty-icon">◫</div>
                 <strong>Portal Outlet siap digunakan</strong>
-                <p>Belum ada pesanan bahan baku yang diajukan. Gunakan formulir di atas untuk membuat pesanan pertama ke tim Purchasing.</p>
+                <p>Belum ada pesanan bahan baku yang diajukan. Klik tombol di bawah untuk membuat pesanan pertama ke tim Purchasing.</p>
+                <a class="button button-secondary button-small" href="{{ route('outlet.orders.create') }}">Buat pesanan bahan</a>
             </div>
         @else
             <div class="table-scroll">
