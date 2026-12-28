@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Ingredient extends Model
@@ -14,6 +15,7 @@ class Ingredient extends Model
     protected $fillable = [
         'code',
         'name',
+        'supplier_id',
         'category',
         'unit',
         'minimum_stock',
@@ -29,6 +31,11 @@ class Ingredient extends Model
         ];
     }
 
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
+    }
+
     public function stockIns(): HasMany
     {
         return $this->hasMany(StockIn::class);
@@ -37,6 +44,16 @@ class Ingredient extends Model
     public function stockOuts(): HasMany
     {
         return $this->hasMany(StockOut::class);
+    }
+
+    public function outletOrderItems(): HasMany
+    {
+        return $this->hasMany(OutletOrderItem::class);
+    }
+
+    public function purchaseOrderItems(): HasMany
+    {
+        return $this->hasMany(PurchaseOrderItem::class);
     }
 
     public function scopeLowStock(Builder $query): Builder

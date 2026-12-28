@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Ingredient;
 use App\Models\StockIn;
 use App\Models\StockOut;
+use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,19 +14,23 @@ class StockMonitoringTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guests_are_redirected_to_login_for_stock_monitoring_pages(): void
+    public function test_removed_stock_monitoring_pages_return_not_found(): void
     {
-        $this->get('/stocks')->assertRedirect(route('login'));
-        $this->get('/stocks/minimum')->assertRedirect(route('login'));
+        $user = User::factory()->purchasing()->create();
+
+        $this->actingAs($user)->get('/stocks')->assertNotFound();
+        $this->actingAs($user)->get('/stocks/minimum')->assertNotFound();
     }
 
-    public function test_user_can_view_warehouse_stock_list_with_availability_status_and_flows(): void
+    public function test_dashboard_displays_stock_availability_status_and_in_out_logs(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->purchasing()->create();
+        $supplier = Supplier::create(['name' => 'Pemasok Utama']);
 
         $safe = Ingredient::create([
             'code' => 'BB-SAFE',
             'name' => 'Biji Kopi Arabika',
+            'supplier_id' => $supplier->id,
             'category' => 'Kopi',
             'unit' => 'kg',
             'minimum_stock' => 5,
@@ -35,6 +40,7 @@ class StockMonitoringTest extends TestCase
         $low = Ingredient::create([
             'code' => 'BB-LOW',
             'name' => 'Susu Oat',
+            'supplier_id' => $supplier->id,
             'category' => 'Dairy',
             'unit' => 'liter',
             'minimum_stock' => 10,
@@ -44,6 +50,7 @@ class StockMonitoringTest extends TestCase
         $out = Ingredient::create([
             'code' => 'BB-OUT',
             'name' => 'Sirup Hazelnut',
+            'supplier_id' => $supplier->id,
             'category' => 'Sirup',
             'unit' => 'botol',
             'minimum_stock' => 3,
@@ -52,6 +59,7 @@ class StockMonitoringTest extends TestCase
 
         StockIn::create([
             'ingredient_id' => $safe->id,
+            'supplier_id' => $supplier->id,
             'user_id' => $user->id,
             'quantity' => 15,
             'received_date' => '2026-11-20',
@@ -62,13 +70,15 @@ class StockMonitoringTest extends TestCase
             'user_id' => $user->id,
             'quantity' => 3,
             'issued_date' => '2026-11-21',
-            'outlet_name' => 'Bar Utama',
+            'outlet_name' => 'Outlet Sekala',
         ]);
 
         $this->actingAs($user)
-            ->get(route('stocks.index'))
+            ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Daftar Stok')
+            ->assertSee('Pantauan Stok Gudang')
+            ->assertSee('Catatan Bahan Masuk')
+            ->assertSee('Catatan Bahan Keluar')
             ->assertSee($safe->name)
             ->assertSee($low->name)
             ->assertSee($out->name)
@@ -77,125 +87,13 @@ class StockMonitoringTest extends TestCase
             ->assertSee('-3,00')
             ->assertSee('Aman')
             ->assertSee('Di bawah minimum')
-            ->assertSee('Habis');
+            ->assertSee('Habis')
+            ->assertSee('PERLU RESTOCK');
     }
 
-    public function test_user_can_search_and_filter_warehouse_stock_list(): void
+    public function test_dashboard_shows_safe_status_when_all_stocks_meet_minimum(): void
     {
-        $user = User::factory()->create();
-
-        Ingredient::create([
-            'code' => 'KP-01',
-            'name' => 'Biji Kopi Robusta',
-            'category' => 'Kopi',
-            'unit' => 'kg',
-            'minimum_stock' => 5,
-            'current_stock' => 10,
-        ]);
-
-        Ingredient::create([
-            'code' => 'SY-01',
-            'name' => 'Sirup Vanila',
-            'category' => 'Sirup',
-            'unit' => 'botol',
-            'minimum_stock' => 8,
-            'current_stock' => 2,
-        ]);
-
-        Ingredient::create([
-            'code' => 'SH-01',
-            'name' => 'Arang Shisha',
-            'category' => 'Shisha',
-            'unit' => 'pack',
-            'minimum_stock' => 4,
-            'current_stock' => 0,
-        ]);
-
-        $this->actingAs($user)
-            ->get(route('stocks.index', ['search' => 'Vanila']))
-            ->assertOk()
-            ->assertSee('Sirup Vanila')
-            ->assertDontSee('Biji Kopi Robusta');
-
-        $this->actingAs($user)
-            ->get(route('stocks.index', ['category' => 'Kopi']))
-            ->assertOk()
-            ->assertSee('Biji Kopi Robusta')
-            ->assertDontSee('Sirup Vanila');
-
-        $this->actingAs($user)
-            ->get(route('stocks.index', ['status' => 'safe']))
-            ->assertOk()
-            ->assertSee('Biji Kopi Robusta')
-            ->assertDontSee('Sirup Vanila')
-            ->assertDontSee('Arang Shisha');
-
-        $this->actingAs($user)
-            ->get(route('stocks.index', ['status' => 'low']))
-            ->assertOk()
-            ->assertSee('Sirup Vanila')
-            ->assertSee('Arang Shisha')
-            ->assertDontSee('Biji Kopi Robusta');
-
-        $this->actingAs($user)
-            ->get(route('stocks.index', ['status' => 'out']))
-            ->assertOk()
-            ->assertSee('Arang Shisha')
-            ->assertDontSee('Sirup Vanila')
-            ->assertDontSee('Biji Kopi Robusta');
-    }
-
-    public function test_minimum_stock_page_only_displays_ingredients_below_minimum_threshold(): void
-    {
-        $user = User::factory()->create();
-
-        Ingredient::create([
-            'code' => 'BB-AMAN',
-            'name' => 'Gula Aren',
-            'category' => 'Pemanis',
-            'unit' => 'kg',
-            'minimum_stock' => 5,
-            'current_stock' => 5,
-        ]);
-
-        Ingredient::create([
-            'code' => 'BB-TIPIS',
-            'name' => 'Susu UHT',
-            'category' => 'Dairy',
-            'unit' => 'liter',
-            'minimum_stock' => 10,
-            'current_stock' => 3.5,
-        ]);
-
-        Ingredient::create([
-            'code' => 'BB-HABIS',
-            'name' => 'Tembakau Mint',
-            'category' => 'Shisha',
-            'unit' => 'gram',
-            'minimum_stock' => 200,
-            'current_stock' => 0,
-        ]);
-
-        $this->actingAs($user)
-            ->get(route('stocks.minimum'))
-            ->assertOk()
-            ->assertSee('Bahan di Bawah Batas Minimum')
-            ->assertSee('Susu UHT')
-            ->assertSee('Tembakau Mint')
-            ->assertSee('-6,50')
-            ->assertSee('-200,00')
-            ->assertDontSee('Gula Aren');
-
-        $this->actingAs($user)
-            ->get(route('stocks.minimum', ['search' => 'UHT']))
-            ->assertOk()
-            ->assertSee('Susu UHT')
-            ->assertDontSee('Tembakau Mint');
-    }
-
-    public function test_minimum_stock_page_shows_safe_empty_state_when_all_stocks_meet_minimum(): void
-    {
-        $user = User::factory()->create();
+        $user = User::factory()->purchasing()->create();
 
         Ingredient::create([
             'code' => 'BB-001',
@@ -207,8 +105,48 @@ class StockMonitoringTest extends TestCase
         ]);
 
         $this->actingAs($user)
-            ->get(route('stocks.minimum'))
+            ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Tidak ada bahan di bawah batas minimum');
+            ->assertSee('STOK AMAN')
+            ->assertSee('Semua bahan memenuhi');
+    }
+
+    public function test_bahan_baku_masuk_supports_search_by_name_and_supplier(): void
+    {
+        $user = User::factory()->purchasing()->create();
+        $coffeeSupplier = Supplier::create(['name' => 'Roastery Nusantara']);
+        $syrupSupplier = Supplier::create(['name' => 'Pemasok Sirup Jaya']);
+
+        Ingredient::create([
+            'code' => 'KP-01',
+            'name' => 'Biji Kopi Robusta',
+            'supplier_id' => $coffeeSupplier->id,
+            'category' => 'Kopi',
+            'unit' => 'kg',
+            'minimum_stock' => 5,
+            'current_stock' => 10,
+        ]);
+
+        Ingredient::create([
+            'code' => 'SY-01',
+            'name' => 'Sirup Vanila',
+            'supplier_id' => $syrupSupplier->id,
+            'category' => 'Sirup',
+            'unit' => 'botol',
+            'minimum_stock' => 8,
+            'current_stock' => 2,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('ingredients.index', ['search' => 'Vanila']))
+            ->assertOk()
+            ->assertSee('Sirup Vanila')
+            ->assertDontSee('Biji Kopi Robusta');
+
+        $this->actingAs($user)
+            ->get(route('ingredients.index', ['search' => 'Roastery']))
+            ->assertOk()
+            ->assertSee('Biji Kopi Robusta')
+            ->assertDontSee('Sirup Vanila');
     }
 }
