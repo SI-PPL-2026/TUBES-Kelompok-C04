@@ -2,11 +2,29 @@ import './bootstrap';
 
 const menuButton = document.querySelector('.menu-toggle');
 const sidebar = document.querySelector('.sidebar');
+const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+const sidebarCloseButton = document.querySelector('.sidebar-close');
+
+function setDrawerOpen(isOpen, returnFocus = false) {
+    if (!sidebar) return;
+    sidebar.classList.toggle('open', isOpen);
+    sidebarBackdrop?.classList.toggle('is-visible', isOpen);
+    document.body.classList.toggle('drawer-open', isOpen);
+    menuButton?.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) {
+        sidebarCloseButton?.focus();
+    } else if (returnFocus) {
+        menuButton?.focus();
+    }
+}
 
 menuButton?.addEventListener('click', () => {
-    const isOpen = sidebar?.classList.toggle('open') ?? false;
-    menuButton.setAttribute('aria-expanded', String(isOpen));
+    const isOpen = !sidebar?.classList.contains('open');
+    setDrawerOpen(isOpen);
 });
+
+sidebarBackdrop?.addEventListener('click', () => setDrawerOpen(false, true));
+sidebarCloseButton?.addEventListener('click', () => setDrawerOpen(false, true));
 
 document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element) || !sidebar?.classList.contains('open')) {
@@ -14,8 +32,20 @@ document.addEventListener('click', (event) => {
     }
 
     if (!sidebar.contains(event.target) && !menuButton?.contains(event.target)) {
-        sidebar.classList.remove('open');
-        menuButton?.setAttribute('aria-expanded', 'false');
+        setDrawerOpen(false);
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && sidebar?.classList.contains('open')) {
+        setDrawerOpen(false);
+        menuButton?.focus();
+    }
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 760 && sidebar?.classList.contains('open')) {
+        setDrawerOpen(false);
     }
 });
 

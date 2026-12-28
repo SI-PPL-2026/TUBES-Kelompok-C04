@@ -1,28 +1,9 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Catat Bahan Masuk')
 @section('breadcrumb', 'Bahan Masuk / Catat bahan masuk')
 
 @section('content')
-    <style>
-        .tx-select {
-            width: 100%;
-            height: 2.75rem;
-            padding: 0.5rem 2.25rem 0.5rem 0.875rem;
-            font-size: 0.9rem;
-            line-height: 1.4;
-            color: #111827;
-            background-color: #ffffff;
-            border: 1px solid #d1d5db;
-            border-radius: 0.625rem;
-            box-sizing: border-box;
-        }
-        .tx-select:focus {
-            outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-        }
-    </style>
 
     <div class="page-heading">
         <div>

@@ -29,25 +29,30 @@
 
     <section class="panel table-panel">
         <div class="table-toolbar">
-            <form class="search-form" method="GET" action="{{ route('purchase-orders.index') }}">
-                <span class="search-icon" aria-hidden="true">⌕</span>
-                <input
-                    type="search"
-                    name="search"
-                    value="{{ $search }}"
-                    placeholder="Cari nomor PO atau nama supplier..."
-                    aria-label="Cari pesanan"
-                >
-                <select name="status" aria-label="Filter status pesanan">
+            <form class="filter-bar" method="GET" action="{{ route('purchase-orders.index') }}">
+                <div class="search-form">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        name="search"
+                        value="{{ $search }}"
+                        placeholder="Cari nomor PO atau nama supplier..."
+                        aria-label="Cari pesanan"
+                    >
+                    @if ($search !== '')
+                        <a class="clear-search" href="{{ route('purchase-orders.index', array_filter(['status' => $status])) }}" aria-label="Hapus pencarian">×</a>
+                    @endif
+                </div>
+                <select name="status" class="filter-select" aria-label="Filter status pesanan">
                     <option value="">Semua status</option>
                     <option value="dipesan" @selected($status === 'dipesan')>Dipesan</option>
                     <option value="diterima" @selected($status === 'diterima')>Diterima</option>
                     <option value="dibatalkan" @selected($status === 'dibatalkan')>Dibatalkan</option>
                 </select>
+                <button class="search-submit" type="submit">Filter</button>
                 @if ($search !== '' || $status !== '')
-                    <a class="clear-search" href="{{ route('purchase-orders.index') }}" aria-label="Reset filter">×</a>
+                    <a class="subtle-link" href="{{ route('purchase-orders.index') }}">Reset</a>
                 @endif
-                <button class="search-submit" type="submit">Cari</button>
             </form>
             <span class="result-caption">{{ number_format($orders->total()) }} pesanan ditemukan</span>
         </div>
