@@ -31,6 +31,7 @@
                         <th>Supplier</th>
                         <th>Jumlah</th>
                         <th>Catatan</th>
+                        <th class="action-column">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,10 +43,17 @@
                             <td>{{ $item->supplier?->name ?: '—' }}</td>
                             <td><span class="category-pill">+{{ number_format((float) $item->quantity, 2, ',', '.') }} {{ $item->ingredient?->unit ?? '' }}</span></td>
                             <td class="address-cell">{{ $item->notes ?: '—' }}</td>
+                            <td class="action-column">
+                                @if ($item->ingredient)
+                                    <a class="edit-link" href="{{ route('stock-ins.edit', $item) }}">Koreksi <span>↗</span></a>
+                                @else
+                                    <span class="unit-muted">—</span>
+                                @endif
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6">
+                            <td colspan="7">
                                 <div class="table-empty">
                                     <span class="empty-icon">↓</span>
                                     <strong>Belum ada data bahan masuk</strong>

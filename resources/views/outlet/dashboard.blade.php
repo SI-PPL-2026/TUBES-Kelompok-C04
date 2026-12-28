@@ -78,4 +78,28 @@
             </div>
         @endif
     </section>
+
+    @if (! $createRequestUrl)
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const trigger = document.querySelector('[data-shortcut-info-trigger]');
+                const notice = document.getElementById('shortcut-request-notice');
+
+                if (!trigger || !notice) {
+                    return;
+                }
+
+                trigger.addEventListener('click', function () {
+                    const isHidden = notice.hasAttribute('hidden');
+                    if (isHidden) {
+                        notice.removeAttribute('hidden');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    } else {
+                        notice.setAttribute('hidden', '');
+                        trigger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+        </script>
+    @endif
 @endsection
