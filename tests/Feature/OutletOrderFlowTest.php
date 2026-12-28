@@ -81,6 +81,12 @@ class OutletOrderFlowTest extends TestCase
         ]);
 
         $this->actingAs($outlet)
+            ->get(route('outlet.dashboard'))
+            ->assertOk()
+            ->assertSee('Formulir Pesanan Bahan Baku ke Purchasing')
+            ->assertSee('Biji Kopi Arabika');
+
+        $this->actingAs($outlet)
             ->post(route('outlet.orders.store'), [
                 'notes' => 'Stok kopi outlet habis',
                 'items' => [

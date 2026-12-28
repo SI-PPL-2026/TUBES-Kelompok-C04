@@ -1733,6 +1733,10 @@ p {
     background: #faf8ff;
 }
 
+.form-panel-full {
+    max-width: 100%;
+}
+
 .restock-box>strong {
     display: block;
     color: #3a3446;

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ingredient;
 use App\Models\OutletOrder;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,6 +15,8 @@ class OutletDashboardController extends Controller
     public function __invoke(Request $request): View
     {
         $user = $request->user();
+
+        $ingredients = Ingredient::with('supplier')->orderBy('name')->get();
 
         $orders = OutletOrder::query()
             ->with('items.ingredient')
@@ -36,6 +39,7 @@ class OutletDashboardController extends Controller
 
         return view('outlet.dashboard', compact(
             'user',
+            'ingredients',
             'orders',
             'pendingCount',
             'inProgressCount',
