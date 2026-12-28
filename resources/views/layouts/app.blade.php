@@ -19,17 +19,27 @@
 </head>
 <body>
     <div class="app-shell">
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
         <aside class="sidebar" id="sidebar">
-            <a class="brand" href="{{ auth()->check() ? route(auth()->user()->dashboardRouteName()) : route('dashboard') }}">
-                <span class="brand-mark">T</span>
-                <span><strong>takar</strong><small>Inventory system</small></span>
-            </a>
+            <div class="sidebar-header">
+                <a class="brand" href="{{ auth()->check() ? route(auth()->user()->dashboardRouteName()) : route('dashboard') }}">
+                    <span class="brand-mark">T</span>
+                    <span><strong>takar</strong><small>Inventory system</small></span>
+                </a>
+                <button class="sidebar-close" type="button" aria-label="Tutup navigasi">✕</button>
+            </div>
 
             <div class="nav-caption">MENU UTAMA</div>
             <nav class="main-nav" aria-label="Navigasi utama">
                 @if (auth()->user()?->isOutlet())
                     <a class="nav-link {{ request()->routeIs('outlet.dashboard') ? 'active' : '' }}" href="{{ route('outlet.dashboard') }}">
                         <span class="nav-icon">⌂</span><span>Dashboard outlet</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('outlet.requests.index', 'outlet.requests.show') ? 'active' : '' }}" href="{{ route('outlet.requests.index') }}">
+                        <span class="nav-icon">◫</span><span>Riwayat request</span>
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('outlet.requests.create') ? 'active' : '' }}" href="{{ route('outlet.requests.create') }}">
+                        <span class="nav-icon">＋</span><span>Ajukan request</span>
                     </a>
                 @else
                     <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
@@ -109,18 +119,5 @@
             </div>
         </main>
     </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const toggle = document.querySelector('.menu-toggle');
-            const sidebar = document.getElementById('sidebar');
-            if (!toggle || !sidebar) return;
-
-            toggle.addEventListener('click', function () {
-                const isOpen = sidebar.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            });
-        });
-    </script>
 </body>
 </html>

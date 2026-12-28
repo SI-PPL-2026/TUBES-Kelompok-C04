@@ -4,35 +4,6 @@
 @section('breadcrumb', 'Pesanan / Buat pesanan')
 
 @section('content')
-    <style>
-        .po-select {
-            width: 100%;
-            height: 2.75rem;
-            padding: 0.5rem 2.25rem 0.5rem 0.875rem;
-            font-size: 0.9rem;
-            line-height: 1.4;
-            color: #111827;
-            background-color: #ffffff;
-            border: 1px solid #d1d5db;
-            border-radius: 0.625rem;
-            box-sizing: border-box;
-        }
-        .po-select:focus {
-            outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-        }
-        .order-item-card .field-group input[type="number"] {
-            height: 2.75rem;
-            box-sizing: border-box;
-        }
-        .order-item-card .remove-item-btn {
-            height: 2.75rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-    </style>
 
     <div class="page-heading">
         <div>
@@ -93,10 +64,10 @@
             </div>
         </div>
 
-        <hr style="margin: 1.75rem 0; border: 0; border-top: 1px solid #e5e7eb;">
+        <hr class="form-divider">
 
-        <div class="form-section-heading" style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="form-section-heading form-section-heading-between">
+            <div class="form-section-heading-left">
                 <span class="form-section-icon">＋</span>
                 <div>
                     <h2>Daftar Bahan Baku Dipesan</h2>
@@ -108,16 +79,16 @@
             </button>
         </div>
 
-        @error('items')<div class="field-error" style="margin-bottom: 0.75rem;">{{ $message }}</div>@enderror
+        @error('items')<div class="field-error field-error-block">{{ $message }}</div>@enderror
 
         @php
             $oldItems = array_values(old('items', [['ingredient_id' => '', 'quantity' => '']]));
         @endphp
 
-        <div id="order-items-container" style="display: flex; flex-direction: column; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div id="order-items-container" class="items-stack">
             @foreach ($oldItems as $index => $oldItem)
-                <div class="order-item-card" style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 0.875rem; align-items: end; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 0.75rem;">
-                    <div class="field-group" style="margin-bottom: 0;">
+                <div class="order-item-card">
+                    <div class="field-group field-group-compact">
                         <label class="item-label" for="items_{{ $index }}_ingredient_id">Bahan baku #{{ $index + 1 }} <span class="required-mark">*</span></label>
                         <select
                             class="po-select item-ingredient-select"
@@ -138,7 +109,7 @@
                         @error("items.{$index}.ingredient_id")<span class="field-error">{{ $message }}</span>@enderror
                     </div>
 
-                    <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-group field-group-compact">
                         <label class="item-qty-label" for="items_{{ $index }}_quantity">Jumlah <span class="required-mark">*</span></label>
                         <input
                             class="item-qty-input"
@@ -154,7 +125,7 @@
                         @error("items.{$index}.quantity")<span class="field-error">{{ $message }}</span>@enderror
                     </div>
 
-                    <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-group field-group-compact">
                         <button
                             type="button"
                             class="button button-secondary button-small remove-item-btn"
@@ -232,19 +203,18 @@
                 const idx = container.querySelectorAll('.order-item-card').length;
                 const card = document.createElement('div');
                 card.className = 'order-item-card';
-                card.style.cssText = 'display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 0.875rem; align-items: end; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 0.75rem;';
                 card.innerHTML = `
-                    <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-group field-group-compact">
                         <label class="item-label" for="items_${idx}_ingredient_id">Bahan baku #${idx + 1} <span class="required-mark">*</span></label>
                         <select class="po-select item-ingredient-select" id="items_${idx}_ingredient_id" name="items[${idx}][ingredient_id]" required>
                             ${ingredientOptionsHtml}
                         </select>
                     </div>
-                    <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-group field-group-compact">
                         <label class="item-qty-label" for="items_${idx}_quantity">Jumlah <span class="required-mark">*</span></label>
                         <input class="item-qty-input" id="items_${idx}_quantity" name="items[${idx}][quantity]" type="number" min="0.01" step="0.01" placeholder="0.00" required>
                     </div>
-                    <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-group field-group-compact">
                         <button type="button" class="button button-secondary button-small remove-item-btn" title="Hapus baris bahan" aria-label="Hapus baris bahan">
                             ✕ Hapus
                         </button>

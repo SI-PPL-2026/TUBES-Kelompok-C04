@@ -22,3 +22,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+cypress/e2e/multi-user-role.cy.js
+cypress/e2e/multi-user-role.cy.js
+cypress/fixtures/example.json
+cypress/support/commands.js
+cypress/support/e2e.js

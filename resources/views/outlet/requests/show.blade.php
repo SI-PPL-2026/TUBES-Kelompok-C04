@@ -1,65 +1,9 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Detail Request ' . $stockRequest->request_number)
 @section('breadcrumb', 'Outlet / Detail request stok')
 
 @section('content')
-    <style>
-        .req-detail-card {
-            padding: 1.5rem;
-            margin-bottom: 1.25rem;
-        }
-        .req-detail-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.15rem 2rem;
-        }
-        .req-meta-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
-        .req-meta-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            color: #6b7280;
-        }
-        .req-meta-value {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: #111827;
-            line-height: 1.5;
-        }
-        .req-notes-box {
-            margin-top: 1.25rem;
-            padding-top: 1.15rem;
-            border-top: 1px solid #f3f4f6;
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-        .req-items-header {
-            padding: 1.15rem 1.5rem 0.9rem;
-            border-bottom: 1px solid #f3f4f6;
-        }
-        .req-items-title {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: 700;
-            color: #111827;
-        }
-        .req-items-subtitle {
-            margin: 0.2rem 0 0;
-            font-size: 0.825rem;
-            color: #6b7280;
-        }
-        @media (max-width: 640px) {
-            .req-detail-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 
     <div class="page-heading">
         <div>

@@ -4,7 +4,6 @@
 @section('breadcrumb', 'Bahan Keluar / Koreksi')
 
 @section('content')
-    <style>.tx-select { width:100%;height:2.75rem;padding:.5rem 2.25rem .5rem .875rem;border:1px solid #d1d5db;border-radius:.625rem; }</style>
     <div class="page-heading">
         <div><span class="eyebrow">CORE TRANSAKSI</span><h1>Koreksi Bahan Keluar</h1><p>Perbaiki jumlah, bahan, tanggal, atau tujuan pengambilan.</p></div>
         <a class="button button-secondary" href="{{ route('stock-outs.index') }}">← <span>Kembali</span></a>

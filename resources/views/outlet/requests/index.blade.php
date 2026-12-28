@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Riwayat Request Stok')
 @section('breadcrumb', 'Outlet / Riwayat request stok')
@@ -17,25 +17,30 @@
 
     <section class="panel table-panel">
         <div class="table-toolbar">
-            <form class="search-form" method="GET" action="{{ route('outlet.requests.index') }}">
-                <span class="search-icon" aria-hidden="true">⌕</span>
-                <input
-                    type="search"
-                    name="search"
-                    value="{{ $search }}"
-                    placeholder="Cari nomor request, bahan baku, atau catatan..."
-                    aria-label="Cari request stok"
-                >
+            <form class="filter-bar" method="GET" action="{{ route('outlet.requests.index') }}">
+                <div class="search-form">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input
+                        type="search"
+                        name="search"
+                        value="{{ $search }}"
+                        placeholder="Cari nomor request, bahan baku, atau catatan..."
+                        aria-label="Cari request stok"
+                    >
+                    @if ($search !== '')
+                        <a class="clear-search" href="{{ route('outlet.requests.index', array_filter(['status' => $status])) }}" aria-label="Hapus pencarian">×</a>
+                    @endif
+                </div>
                 <select name="status" class="filter-select" aria-label="Filter status request">
                     <option value="">Semua status</option>
                     @foreach ($statusLabels as $key => $label)
                         <option value="{{ $key }}" @selected($status === $key)>{{ $label }}</option>
                     @endforeach
                 </select>
-                @if ($search !== '' || $status !== '')
-                    <a class="clear-search" href="{{ route('outlet.requests.index') }}" aria-label="Reset filter">×</a>
-                @endif
                 <button class="search-submit" type="submit">Filter</button>
+                @if ($search !== '' || $status !== '')
+                    <a class="subtle-link" href="{{ route('outlet.requests.index') }}">Reset</a>
+                @endif
             </form>
             <span class="result-caption">{{ number_format($requests->total()) }} request ditemukan</span>
         </div>
