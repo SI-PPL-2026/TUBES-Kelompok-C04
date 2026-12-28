@@ -84,8 +84,8 @@ class User extends Authenticatable
         return $this->isOutlet() ? 'outlet.dashboard' : 'dashboard';
     }
 
-    public function stockRequests(): HasMany
+    public function outletOrders(): HasMany
     {
-        return $this->hasMany(StockRequest::class);
+        return $this->hasMany(OutletOrder::class);
     }
 }

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Ingredient;
-use App\Models\StockIn;
 use App\Models\Supplier;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -68,13 +67,18 @@ class InventoryManagementTest extends TestCase
 
     public function test_user_can_create_and_update_ingredient_minimum_stock(): void
     {
+        $supplier = Supplier::create(['name' => 'Pemasok Susu']);
+
         $this->actingAs(User::factory()->create())
             ->post(route('ingredients.store'), [
                 'code' => 'BB-001',
                 'name' => 'Susu UHT',
+                'supplier_id' => $supplier->id,
                 'category' => 'Minuman',
                 'unit' => 'liter',
                 'minimum_stock' => '2.50',
+                'incoming_quantity' => '10',
+                'received_date' => '2026-12-28',
                 'description' => 'Susu full cream',
             ])
             ->assertRedirect(route('ingredients.index'));
@@ -89,6 +93,7 @@ class InventoryManagementTest extends TestCase
         $this->put(route('ingredients.update', $ingredient), [
             'code' => 'BB-001',
             'name' => 'Susu UHT',
+            'supplier_id' => $supplier->id,
             'category' => 'Minuman',
             'unit' => 'liter',
             'minimum_stock' => '5.00',
@@ -107,9 +112,12 @@ class InventoryManagementTest extends TestCase
 
     public function test_ingredient_codes_must_be_unique(): void
     {
+        $supplier = Supplier::create(['name' => 'Pemasok Susu']);
+
         $ingredient = Ingredient::create([
             'code' => 'BB-001',
             'name' => 'Susu UHT',
+            'supplier_id' => $supplier->id,
             'category' => 'Minuman',
             'unit' => 'liter',
             'minimum_stock' => 1,
@@ -119,9 +127,12 @@ class InventoryManagementTest extends TestCase
             ->post(route('ingredients.store'), [
                 'code' => 'BB-001',
                 'name' => 'Susu lain',
+                'supplier_id' => $supplier->id,
                 'category' => 'Minuman',
                 'unit' => 'liter',
                 'minimum_stock' => '1.00',
+                'incoming_quantity' => '5',
+                'received_date' => '2026-12-28',
             ])
             ->assertSessionHasErrors('code');
 
