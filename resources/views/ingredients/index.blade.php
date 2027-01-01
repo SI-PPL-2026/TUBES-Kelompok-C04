@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">DATA &amp; PENCATATAN BAHAN</span>
             <h1>Bahan Baku Masuk</h1>
             <p>Catat bahan baku dari supplier beserta jumlah masuk dan batas minimum stok. Catatan otomatis tampil di Dashboard.</p>
         </div>
@@ -15,7 +14,7 @@
 
     <section class="summary-banner ingredient-summary">
         <div>
-            <span class="summary-label">TOTAL BAHAN BAKU</span>
+            <span class="summary-label">Total bahan baku</span>
             <strong>{{ number_format($ingredients->total()) }} <small>jenis</small></strong>
         </div>
         <div class="summary-divider"></div>

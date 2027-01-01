@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">PORTAL OUTLET</span>
             <h1>{{ $outletOrder->order_number }}</h1>
             <p>Status dan rincian permintaan bahan baku untuk {{ $outletOrder->outlet_name }}.</p>
         </div>
@@ -16,31 +15,31 @@
     <section class="panel order-detail-card">
         <div class="order-detail-grid">
             <div class="order-meta-item">
-                <span class="order-meta-label">OUTLET</span>
+                <span class="order-meta-label">Outlet</span>
                 <span class="order-meta-value">{{ $outletOrder->outlet_name }}</span>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">TANGGAL PESAN</span>
+                <span class="order-meta-label">Tanggal pesan</span>
                 <span class="order-meta-value">{{ $outletOrder->created_at->translatedFormat('d F Y, H:i') }}</span>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">STATUS</span>
+                <span class="order-meta-label">Status</span>
                 <div><span class="status-badge {{ $outletOrder->status_badge_class }}">{{ $outletOrder->status_label }}</span></div>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">DIPROSES OLEH</span>
+                <span class="order-meta-label">Diproses oleh</span>
                 <span class="order-meta-value">{{ $outletOrder->processor?->name ?? '—' }}</span>
             </div>
         </div>
 
         <div class="order-notes-box">
-            <span class="order-meta-label">CATATAN OUTLET</span>
+            <span class="order-meta-label">Catatan outlet</span>
             <span class="order-meta-value">{{ $outletOrder->notes ?: '—' }}</span>
         </div>
 
         @if ($outletOrder->decision_notes)
             <div class="order-notes-box">
-                <span class="order-meta-label">CATATAN PURCHASING</span>
+                <span class="order-meta-label">Catatan Purchasing</span>
                 <span class="order-meta-value">{{ $outletOrder->decision_notes }}</span>
             </div>
         @endif
@@ -50,7 +49,6 @@
         <div class="panel-heading panel-heading-padded">
             <div>
                 <h2>Bahan Baku yang Diminta</h2>
-                <p>Daftar bahan dan jumlah pada pesanan ini.</p>
             </div>
         </div>
         <div class="table-scroll">

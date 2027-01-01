@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">PESANAN OUTLET</span>
             <h1>{{ $outletOrder->order_number }}</h1>
             <p>Rincian permintaan bahan baku dari {{ $outletOrder->outlet_name }}.</p>
         </div>
@@ -24,34 +23,34 @@
     <section class="panel order-detail-card">
         <div class="order-detail-grid">
             <div class="order-meta-item">
-                <span class="order-meta-label">OUTLET</span>
+                <span class="order-meta-label">Outlet</span>
                 <span class="order-meta-value">{{ $outletOrder->outlet_name }}</span>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">PEMOHON</span>
+                <span class="order-meta-label">Pemohon</span>
                 <span class="order-meta-value">{{ $outletOrder->user?->name ?? '—' }}</span>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">TANGGAL PESAN</span>
+                <span class="order-meta-label">Tanggal pesan</span>
                 <span class="order-meta-value">{{ $outletOrder->created_at->translatedFormat('d F Y, H:i') }}</span>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">STATUS</span>
+                <span class="order-meta-label">Status</span>
                 <div><span class="status-badge {{ $outletOrder->status_badge_class }}">{{ $outletOrder->status_label }}</span></div>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">DIPROSES OLEH</span>
+                <span class="order-meta-label">Diproses oleh</span>
                 <span class="order-meta-value">{{ $outletOrder->processor?->name ?? '—' }}</span>
             </div>
             <div class="order-meta-item">
-                <span class="order-meta-label">CATATAN OUTLET</span>
+                <span class="order-meta-label">Catatan outlet</span>
                 <span class="order-meta-value">{{ $outletOrder->notes ?: '—' }}</span>
             </div>
         </div>
 
         @if ($outletOrder->decision_notes)
             <div class="order-notes-box">
-                <span class="order-meta-label">CATATAN PURCHASING</span>
+                <span class="order-meta-label">Catatan Purchasing</span>
                 <span class="order-meta-value">{{ $outletOrder->decision_notes }}</span>
             </div>
         @endif
@@ -77,12 +76,12 @@
             </div>
         @elseif ($outletOrder->status === \App\Models\OutletOrder::STATUS_DALAM_PROSES_PENGAMBILAN)
             <div class="order-notes-box">
-                <span class="order-meta-label">TINDAK LANJUT</span>
+                <span class="order-meta-label">Tindak lanjut</span>
                 <span class="order-meta-value">Pesanan telah di-ACC pada {{ $outletOrder->approved_at?->translatedFormat('d F Y, H:i') }}. Tekan tombol <strong>Bahan Sudah Diambil</strong> di atas ketika staf outlet selesai mengambil bahan di gudang agar stok otomatis berkurang.</span>
             </div>
         @elseif ($outletOrder->status === \App\Models\OutletOrder::STATUS_SELESAI)
             <div class="order-notes-box">
-                <span class="order-meta-label">SELESAI</span>
+                <span class="order-meta-label">Selesai</span>
                 <span class="order-meta-value">Bahan telah diambil pada {{ $outletOrder->picked_up_at?->translatedFormat('d F Y, H:i') }} dan otomatis tercatat pada Bahan Keluar di Dashboard.</span>
             </div>
         @endif
@@ -92,7 +91,6 @@
         <div class="panel-heading panel-heading-padded">
             <div>
                 <h2>Bahan Baku yang Diminta</h2>
-                <p>Daftar bahan dan jumlah yang diajukan oleh outlet pada pesanan ini.</p>
             </div>
         </div>
         <div class="table-scroll">

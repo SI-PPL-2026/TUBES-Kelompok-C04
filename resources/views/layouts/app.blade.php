@@ -29,7 +29,6 @@
                 <button class="sidebar-close" type="button" aria-label="Tutup navigasi">✕</button>
             </div>
 
-            <div class="nav-caption">MENU UTAMA</div>
             <nav class="main-nav" aria-label="Navigasi utama">
                 @if (auth()->user()?->isOutlet())
                     <a class="nav-link {{ request()->routeIs('outlet.dashboard') ? 'active' : '' }}" href="{{ route('outlet.dashboard') }}">
@@ -56,12 +55,6 @@
                     </a>
                 @endif
             </nav>
-
-            <div class="nav-caption nav-caption-spaced">SISTEM</div>
-            <div class="sidebar-note">
-                <span class="note-dot"></span>
-                <div><strong>Data tersimpan</strong><small>Terhubung ke database</small></div>
-            </div>
 
             <div class="sidebar-user">
                 <div class="avatar">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</div>

@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">PESANAN OUTLET</span>
             <h1>Daftar Pesanan Outlet</h1>
             <p>Tinjau permintaan bahan baku dari masing-masing outlet, lakukan ACC/Tolak, dan konfirmasi pengambilan.</p>
         </div>
@@ -14,7 +13,7 @@
 
     <section class="summary-banner">
         <div>
-            <span class="summary-label">MENUNGGU ACC</span>
+            <span class="summary-label">Menunggu ACC</span>
             <strong>{{ number_format($pendingCount) }} <small>pesanan</small></strong>
         </div>
         <div class="summary-divider"></div>

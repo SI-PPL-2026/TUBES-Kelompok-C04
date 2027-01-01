@@ -87,8 +87,7 @@ class StockMonitoringTest extends TestCase
             ->assertSee('-3,00')
             ->assertSee('Aman')
             ->assertSee('Di bawah minimum')
-            ->assertSee('Habis')
-            ->assertSee('PERLU RESTOCK');
+            ->assertSee('Habis');
     }
 
     public function test_dashboard_shows_safe_status_when_all_stocks_meet_minimum(): void
@@ -107,8 +106,10 @@ class StockMonitoringTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('STOK AMAN')
-            ->assertSee('Semua bahan memenuhi');
+            ->assertSee('Biji Kopi')
+            ->assertSee('Aman')
+            ->assertDontSee('Di bawah minimum')
+            ->assertDontSee('Habis');
     }
 
     public function test_bahan_baku_masuk_supports_search_by_name_and_supplier(): void

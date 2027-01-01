@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">DATA MASTER</span>
             <h1>Ubah supplier</h1>
             <p>Perbarui nama supplier yang terdaftar.</p>
         </div>

@@ -18,7 +18,6 @@
                 <span><strong>takar</strong><small>Inventory system</small></span>
             </a>
             <div class="login-copy">
-                <span class="eyebrow">SEKALA CAFE &amp; SHISHA</span>
                 <h1>Selamat datang<br>kembali.</h1>
                 <p>Masuk untuk mengelola data bahan baku dan supplier dengan lebih teratur.</p>
             </div>
@@ -49,7 +48,6 @@
                 <div class="art-chip chip-one"><span>✓</span> Data bahan baku</div>
                 <div class="art-chip chip-two"><span>↗</span> Supplier terdata</div>
             </div>
-            <div class="aside-caption"><span>01</span> INVENTORY MANAGEMENT <i></i> SEKALA</div>
         </aside>
     </main>
 </body>

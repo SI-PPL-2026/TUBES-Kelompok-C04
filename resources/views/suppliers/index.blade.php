@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">DATA MASTER</span>
             <h1>Supplier</h1>
             <p>Daftar nama supplier yang terdaftar untuk pencatatan Bahan Baku Masuk.</p>
         </div>
@@ -15,7 +14,7 @@
 
     <section class="summary-banner supplier-summary">
         <div>
-            <span class="summary-label">SUPPLIER TERDAFTAR</span>
+            <span class="summary-label">Supplier terdaftar</span>
             <strong>{{ number_format($suppliers->total()) }} <small>supplier</small></strong>
         </div>
         <div class="summary-divider"></div>

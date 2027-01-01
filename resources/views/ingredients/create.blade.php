@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">BAHAN BAKU MASUK</span>
             <h1>Catat bahan baku masuk</h1>
             <p>Masukkan nama bahan baku, supplier asal, jumlah masuk, dan batas minimum stok.</p>
         </div>

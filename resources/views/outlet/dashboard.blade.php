@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">PORTAL OUTLET</span>
             <h1>{{ $user->outlet_name ?: 'Dashboard Outlet' }}</h1>
             <p>Selamat datang, {{ $user->name }}. Ajukan dan pantau pesanan bahan baku outlet Anda ke tim Purchasing.</p>
         </div>
@@ -18,19 +17,16 @@
             <div class="stat-icon icon-amber">◫</div>
             <span class="stat-label">Menunggu ACC</span>
             <div class="stat-value">{{ number_format($pendingCount) }} <span>pesanan</span></div>
-            <div class="stat-foot"><span class="stat-foot-dot amber"></span>Menunggu tinjauan Purchasing</div>
         </article>
         <article class="stat-card">
             <div class="stat-icon icon-lilac">→</div>
             <span class="stat-label">Dalam proses pengambilan</span>
             <div class="stat-value">{{ number_format($inProgressCount) }} <span>pesanan</span></div>
-            <div class="stat-foot"><span class="stat-foot-dot purple"></span>Siap diambil di kantor / gudang</div>
         </article>
         <article class="stat-card">
             <div class="stat-icon icon-mint">✓</div>
             <span class="stat-label">Sudah diambil</span>
             <div class="stat-value">{{ number_format($completedCount) }} <span>pesanan</span></div>
-            <div class="stat-foot"><span class="stat-foot-dot green"></span>Pesanan selesai</div>
         </article>
     </section>
 
@@ -38,7 +34,6 @@
         <div class="panel-heading panel-heading-padded">
             <div>
                 <h2>Riwayat Pesanan {{ $user->outlet_name ?: 'Outlet' }}</h2>
-                <p>Status permintaan bahan baku yang dikirim ke tim Purchasing.</p>
             </div>
         </div>
 

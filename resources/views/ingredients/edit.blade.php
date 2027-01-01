@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">BAHAN BAKU MASUK</span>
             <h1>{{ $ingredient->name }}</h1>
             <p>Perbarui data bahan baku, batas minimum stok, atau tambahkan stok masuk baru dari supplier.</p>
         </div>

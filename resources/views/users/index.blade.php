@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">MANAJEMEN AKUN</span>
             <h1>Kelola akun</h1>
             <p>Atur akun pengguna Purchasing dan Outlet yang dapat mengakses sistem Takar.</p>
         </div>
@@ -15,7 +14,7 @@
 
     <section class="summary-banner">
         <div>
-            <span class="summary-label">TOTAL PENGGUNA</span>
+            <span class="summary-label">Total pengguna</span>
             <strong>{{ number_format($totalUsers) }} <small>akun</small></strong>
         </div>
         <div class="summary-divider"></div>

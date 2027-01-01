@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">MANAJEMEN AKUN</span>
             <h1>Ubah akun</h1>
             <p>Perbarui data, peran, atau kata sandi akun pengguna.</p>
         </div>

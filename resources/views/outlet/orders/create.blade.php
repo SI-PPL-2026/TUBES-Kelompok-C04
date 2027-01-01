@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">PORTAL OUTLET</span>
             <h1>Buat pesanan bahan</h1>
             <p>Pilih bahan baku yang habis atau dibutuhkan oleh {{ auth()->user()->outlet_name ?: 'outlet Anda' }}.</p>
         </div>

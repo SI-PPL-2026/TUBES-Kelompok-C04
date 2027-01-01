@@ -6,7 +6,6 @@
 @section('content')
     <div class="page-heading">
         <div>
-            <span class="eyebrow">MANAJEMEN AKUN</span>
             <h1>Tambah akun</h1>
             <p>Buat akun baru untuk tim Purchasing atau Staf Outlet.</p>
         </div>
