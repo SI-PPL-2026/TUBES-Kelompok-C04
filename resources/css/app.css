@@ -2184,6 +2184,24 @@ p {
     height: 520px;
 }
 
+.login-aside.login-aside-photo {
+    padding: 0;
+    background: var(--bg-subtle);
+}
+
+.login-aside.login-aside-photo::before,
+.login-aside.login-aside-photo::after {
+    display: none;
+}
+
+.login-aside-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
 .login-art {
     position: relative;
     display: grid;

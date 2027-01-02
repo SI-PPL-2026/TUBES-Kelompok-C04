@@ -36,18 +36,8 @@
             </form>
             <p class="login-footnote">Akses khusus untuk tim Sekala Cafe &amp; Shisha.</p>
         </section>
-        <aside class="login-aside">
-            <div class="login-art">
-                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-                <div class="art-card">
-                    <div class="art-card-top"><span class="art-dot"></span><span>Ringkasan inventori</span><span class="art-menu">•••</span></div>
-                    <div class="art-stat">Bahan baku <strong>terkelola</strong></div>
-                    <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                    <div class="art-legend"><span><i></i>Data tersusun</span><span><i></i>Lebih terpantau</span></div>
-                </div>
-                <div class="art-chip chip-one"><span>✓</span> Data bahan baku</div>
-                <div class="art-chip chip-two"><span>↗</span> Supplier terdata</div>
-            </div>
+        <aside class="login-aside login-aside-photo">
+            <img class="login-aside-image" src="{{ asset('images/login-hero.jpg') }}" alt="Sekala Cafe & Shisha">
         </aside>
     </main>
 </body>
